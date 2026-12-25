@@ -26,9 +26,19 @@
         />
         <div class="header-right">
           <span id="orderType"></span>
-          <button class="search-btn">Qidirish</button>
+          <button class="search-btn" onclick="toggleSearch()">Qidirish</button>
           <a href="cart.html" class="cart-btn">Savat</a>
         </div>
+      </div>
+
+      <div id="searchBar" class="search-bar yashirin">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Lavash, burger, ichimlik..."
+          oninput="searchMenu()"
+        />
+        <button onclick="clearSearch()">Tozalash</button>
       </div>
 
       <div class="banners">
@@ -64,4 +74,3 @@
 
     <script src="./script.js"></script>
   </body>
-</html>

@@ -1,9 +1,5 @@
 const CART_KEY = "evos_cart";
-let cart = JSON.parse(localStorage.getItem(CART_KEY) || "null");
-
-if (!Array.isArray(cart)) {
-  cart = JSON.parse(localStorage.getItem("cart") || "[]");
-}
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
 let orderType = localStorage.getItem("orderType") || "";
 const orderTypeEl = document.getElementById("orderType");
@@ -77,7 +73,6 @@ function save() {
 function order() {
   alert("Buyurtmangiz qabul qilindi!");
   cart = [];
-  localStorage.removeItem("cart");
   save();
 }
 

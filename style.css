@@ -78,6 +78,33 @@ p {
   cursor: pointer;
 }
 
+.search-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.search-bar input {
+  width: 320px;
+  max-width: 70%;
+  padding: 12px 18px;
+  border: 2px solid #007a55;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #007a55;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
 .cart-btn {
   font-size: 18px;
   color: white;
@@ -297,6 +324,7 @@ p {
 
 .yashirin,
 #shop.yashirin,
-.bottom-cart.yashirin {
+.bottom-cart.yashirin,
+.search-bar.yashirin {
   display: none;
 }
