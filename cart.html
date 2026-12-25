@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EVOS - Savat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="cart-page">
+    <div class="cart-box">
+      <div class="header">
+        <a href="./index.html" class="back-btn">← Orqaga</a>
+        <img
+          class="header-logo"
+          src="https://evos.uz/images/brand/evos-logo.svg"
+          alt="EVOS"
+        />
+        <span id="orderType"></span>
+      </div>
+
+      <h2>Savatingiz</h2>
+      <div id="cartList"></div>
+
+      <div id="cartFooter" class="cart-footer yashirin">
+        <h3>Jami: <span id="cartTotal">0 so'm</span></h3>
+        <button class="checkout-btn" onclick="order()">Buyurtma berish</button>
+      </div>
+    </div>
+
+    <script src="./cart.js"></script>
+  </body>
+</html>

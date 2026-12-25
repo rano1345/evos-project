@@ -16,6 +16,7 @@
       <button onclick="setType('Shu yerda')">Shu yerda</button>
       <button onclick="setType('Olib ketish')">Olib ketish</button>
     </div>
+
     <div id="shop" class="yashirin">
       <div class="header">
         <img
@@ -26,9 +27,10 @@
         <div class="header-right">
           <span id="orderType"></span>
           <button class="search-btn">Qidirish</button>
-          <button class="cart-btn">Savat</button>
+          <a href="cart.html" class="cart-btn">Savat</a>
         </div>
       </div>
+
       <div class="banners">
         <img
           src="https://evos.uz/_next/image?url=https%3A%2F%2Fdevapp.ectn.uz%2Fuploads%2Fstories%2FZ-sdvGe_Z4WAC-VKTSPElLbRPAOmcuMb.webp&w=384&q=75"
@@ -51,11 +53,15 @@
           alt="Pishloqli lavash"
         />
       </div>
+
       <div class="layout">
         <div id="categories"></div>
         <div id="products"></div>
       </div>
+
+      <a href="cart.html" id="bottomCart" class="bottom-cart yashirin">Savat</a>
     </div>
-    <script src="script.js"></script>
+
+    <script src="./script.js"></script>
   </body>
 </html>

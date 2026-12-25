@@ -11,24 +11,46 @@ const categories = [
   "Bolalarga",
 ];
 
-let orderType = "";
+let orderType = localStorage.getItem("orderType") || "";
 let menu = [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 function setType(type) {
   orderType = type;
-  document.getElementById("orderType").textContent = type;
+  localStorage.setItem("orderType", type);
+
+  const orderTypeEl = document.getElementById("orderType");
+  if (orderTypeEl) {
+    orderTypeEl.textContent = type;
+  }
+
   document.getElementById("type").classList.add("yashirin");
   document.getElementById("shop").classList.remove("yashirin");
+  updateCartButton();
+}
+
+if (orderType !== "") {
+  setType(orderType);
 }
 
 async function loadMenu() {
-  const response = await fetch(API_URL);
-  menu = await response.json();
-  showMenu();
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      throw new Error("API xatosi: " + response.status);
+    }
+    menu = await response.json();
+    showMenu();
+    updateCartButton();
+  } catch (err) {
+    console.error("Menyu yuklanmadi:", err);
+    document.getElementById("products").innerHTML =
+      "<p>Menyu yuklanmadi. Qayta urinib ko'ring.</p>";
+  }
 }
 
 function money(number) {
-  return number.toLocaleString("ru-RU") + " so'm";
+  return (Number(number) || 0).toLocaleString("ru-RU") + " so'm";
 }
 
 function showMenu() {
@@ -44,7 +66,7 @@ function showMenu() {
     html += `<h2 id="${name}">${name}</h2><div class="grid">`;
     for (const food of foods) {
       let oldPrice = "";
-      if (food.old > 0) {
+      if (Number(food.old) > 0) {
         oldPrice = `<s>${money(food.old)}</s>`;
       }
       html += `
@@ -53,7 +75,7 @@ function showMenu() {
           <h3>${food.name}</h3>
           ${oldPrice}
           <b>${money(food.price)}</b>
-          <button>Savatga</button>
+          <button onclick="addToCart('${food.id}')">Savatga</button>
         </div>`;
     }
     html += "</div>";
@@ -61,6 +83,49 @@ function showMenu() {
 
   document.getElementById("categories").innerHTML = side;
   document.getElementById("products").innerHTML = html;
+}
+
+function addToCart(id) {
+  if (!menu.length) return;
+
+  const food = menu.find((item) => String(item.id) === String(id));
+  if (!food) return;
+
+  const existing = cart.find((item) => String(item.id) === String(id));
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: food.id,
+      name: food.name,
+      price: Number(food.price) || 0,
+      img: food.img,
+      qty: 1,
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartButton();
+}
+
+function updateCartButton() {
+  const btn = document.getElementById("bottomCart");
+  if (!btn) return;
+
+  let count = 0;
+  let total = 0;
+
+  for (const item of cart) {
+    count += Number(item.qty) || 0;
+    total += (Number(item.price) || 0) * (Number(item.qty) || 0);
+  }
+
+  if (count > 0) {
+    btn.classList.remove("yashirin");
+    btn.textContent = `Savat (${count}) — ${money(total)}`;
+  } else {
+    btn.classList.add("yashirin");
+  }
 }
 
 loadMenu();
