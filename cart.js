@@ -74,11 +74,9 @@ get("clearBtn").addEventListener("click", () => {
 get("orderBtn").addEventListener("click", () => {
   get("payBox").classList.remove("yashirin");
   get("orderBtn").classList.add("yashirin");
-  // manzil faqat olib ketishda, naqd faqat shu yerda
+  // naqd faqat shu yerda
   if (orderType === "Olib ketish") {
     get("cashBtn").classList.add("yashirin");
-  } else {
-    get("address").classList.add("yashirin");
   }
 });
 
@@ -98,13 +96,10 @@ get("cardBtn").addEventListener("click", () => {
 
 get("confirmBtn").addEventListener("click", () => {
   const error = get("error");
+  error.textContent = "";  // eski xatoni o'chirish
 
   if (get("phone").value.trim().length < 9) {
     error.textContent = "Telefon raqamini yozing";
-    return;
-  }
-  if (orderType === "Olib ketish" && get("address").value.trim() === "") {
-    error.textContent = "Manzilni yozing";
     return;
   }
   if (payType === "") {

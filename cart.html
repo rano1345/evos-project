@@ -1,48 +1,56 @@
 <!doctype html>
 <html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <title>EVOS - Savat</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body class="cart-page">
-  <div class="cart-box">
-    <div class="header">
-      <a href="./index.html" class="back-btn">← Orqaga</a>
-      <img class="header-logo" src="https://evos.uz/images/brand/evos-logo.svg" alt="EVOS">
-      <span id="orderType"></span>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>EVOS - Savat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="cart-page">
+    <div class="cart-box">
+      <div class="header">
+        <a href="./index.html" class="back-btn">← Orqaga</a>
+        <img
+          class="header-logo"
+          src="https://evos.uz/images/brand/evos-logo.svg"
+          alt="EVOS"
+        />
+        <span id="orderType"></span>
+      </div>
 
-    <div id="cartArea">
-      <h2>Savatingiz</h2>
-      <div id="cartList"></div>
+      <div id="cartArea">
+        <h2>Savatingiz</h2>
+        <div id="cartList"></div>
 
-      <div id="cartFooter" class="cart-footer yashirin">
-        <h3>Jami: <span id="cartTotal">0 so'm</span></h3>
-        <button class="checkout-btn" id="orderBtn">Buyurtma berish</button>
+        <div id="cartFooter" class="cart-footer yashirin">
+          <h3>Jami: <span id="cartTotal">0 so'm</span></h3>
+          <button class="clear-btn" id="clearBtn">Savatni tozalash</button>
+          <button class="checkout-btn" id="orderBtn">Buyurtma berish</button>
 
-        <div id="payBox" class="yashirin">
-          <input id="phone" type="tel" placeholder="Telefon raqamingiz">
-          <input id="address" placeholder="Manzil">
-          <p>To'lov turi:</p>
-          <button class="pay-btn" id="cashBtn">Naqd</button>
-          <button class="pay-btn" id="cardBtn">Karta</button>
-          <input id="card" class="yashirin" maxlength="16" placeholder="Karta raqami (16 ta raqam)">
-          <p id="error"></p>
-          <button class="checkout-btn" id="confirmBtn">Tasdiqlash</button>
+          <div id="payBox" class="yashirin">
+            <input id="phone" type="tel" placeholder="Telefon raqamingiz" />
+            <p>To'lov turi:</p>
+            <button class="pay-btn" id="cashBtn">Naqd</button>
+            <button class="pay-btn" id="cardBtn">Karta</button>
+            <input
+              id="card"
+              class="yashirin"
+              maxlength="16"
+              placeholder="Karta raqami (16 ta raqam)"
+            />
+            <p id="error"></p>
+            <button class="checkout-btn" id="confirmBtn">Tasdiqlash</button>
+          </div>
         </div>
+      </div>
+
+      <div id="doneBox" class="cart-footer yashirin">
+        <h2>Rahmat! Buyurtma raqamingiz:</h2>
+        <h1 id="orderNumber"></h1>
+        <p id="payInfo"></p>
+        <button class="checkout-btn" id="newBtn">Yangi buyurtma</button>
       </div>
     </div>
 
-    <div id="doneBox" class="cart-footer yashirin">
-      <h2>Rahmat! Buyurtma raqamingiz:</h2>
-      <h1 id="orderNumber"></h1>
-      <p id="payInfo"></p>
-      <button class="clear-btn" id="clearBtn">Savatni tozalash</button>
-      <button class="checkout-btn" id="newBtn">Yangi buyurtma</button>
-    </div>
-  </div>
-
-  <script src="./cart.js"></script>
-</body>
+    <script src="./cart.js"></script>
+  </body>
 </html>

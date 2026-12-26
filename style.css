@@ -379,3 +379,15 @@ p {
   background: #e31e24;
   color: white;
 }
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #007a55;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 18px;
+  z-index: 1000;
+}

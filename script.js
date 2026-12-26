@@ -133,6 +133,7 @@ function addToCart(index) {
 
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
   updateCartButton();
+  showToast();
 }
 
 function updateCartButton() {
@@ -158,3 +159,12 @@ function updateCartButton() {
 }
 
 loadMenu();
+
+function showToast() {
+  const toast = document.getElementById("toast");
+  toast.classList.remove("yashirin");   // ko'rsat
+
+  setTimeout(() => {
+    toast.classList.add("yashirin");    // 1,5 soniyadan keyin yashir
+  }, 1500);
+}
