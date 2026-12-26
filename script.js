@@ -19,12 +19,10 @@ let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 function setType(type) {
   orderType = type;
   localStorage.setItem("orderType", type);
-
   const orderTypeEl = document.getElementById("orderType");
   if (orderTypeEl) {
     orderTypeEl.textContent = type;
   }
-
   document.getElementById("type").classList.add("yashirin");
   document.getElementById("shop").classList.remove("yashirin");
   updateCartButton();
@@ -51,10 +49,10 @@ async function loadMenu() {
 }
 
 function money(number) {
-  return (Number(number) || 0).toLocaleString("ru-RU") + " so'm";
+  return (Number(number) || 0).toLocaleString("ru-RU") + " so'm"; // 34000 -> 34 000
 }
 
-function showMenu(items = menu) {
+function showMenu(items = menu) { // menyu va kategoriyalarf
   let side = "";
   let html = "";
 
@@ -76,7 +74,7 @@ function showMenu(items = menu) {
           <h3>${food.name}</h3>
           ${oldPrice}
           <b>${money(food.price)}</b>
-          <button onclick="addToCart('${food.id}')">Savatga</button>
+          <button onclick="addToCart(${menu.indexOf(food)})">Savatga</button>
         </div>`;
     }
     html += "</div>";
@@ -122,23 +120,15 @@ function clearSearch() {
   showMenu(menu);
 }
 
-function addToCart(id) {
-  if (!menu.length) return;
-
-  const food = menu.find((item) => String(item.id) === String(id));
+function addToCart(index) {
+  const food = menu[index];
   if (!food) return;
 
-  const existing = cart.find((item) => String(item.id) === String(id));
+  const existing = cart.find((item) => item.name === food.name);
   if (existing) {
-    existing.qty = (Number(existing.qty) || 1) + 1;
+    existing.qty += 1;
   } else {
-    cart.push({
-      id: food.id,
-      name: food.name,
-      price: Number(food.price) || 0,
-      img: food.img,
-      qty: 1,
-    });
+    cart.push({ name: food.name, price: Number(food.price), img: food.img, qty: 1 });
   }
 
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
