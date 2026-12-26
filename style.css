@@ -362,3 +362,20 @@ p {
 .pay-btn.yashirin {
   display: none;
 }
+
+.clear-btn {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 2px solid #e31e24;
+  border-radius: 30px;
+  background: white;
+  color: #e31e24;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e31e24;
+  color: white;
+}

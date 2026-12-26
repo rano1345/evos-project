@@ -64,6 +64,13 @@ function showDone(order) {
   get("payInfo").textContent = order.info;
 }
 
+// savatni tozalash
+get("clearBtn").addEventListener("click", () => {
+  cart = [];
+  localStorage.removeItem(CART_KEY);
+  showCart();
+});
+
 get("orderBtn").addEventListener("click", () => {
   get("payBox").classList.remove("yashirin");
   get("orderBtn").classList.add("yashirin");
@@ -123,7 +130,7 @@ get("newBtn").addEventListener("click", () => {
   localStorage.removeItem("lastOrder");
   location.href = "index.html";
 });
-  
+
 const lastOrder = JSON.parse(localStorage.getItem("lastOrder"));
 if (lastOrder) {
   showDone(lastOrder);
