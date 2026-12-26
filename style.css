@@ -328,3 +328,37 @@ p {
 .search-bar.yashirin {
   display: none;
 }
+
+#payBox input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 10px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.pay-btn {
+  padding: 12px 40px;
+  border: 2px solid #2cb748;
+  border-radius: 30px;
+  background: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pay-btn.active {
+  background: #2cb748;
+  color: white;
+}
+
+#error {
+  color: red;
+  font-size: 16px;
+}
+
+#payBox input.yashirin,
+.pay-btn.yashirin {
+  display: none;
+}
